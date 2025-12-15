@@ -7,6 +7,7 @@ import org.bukkit.event.EventHandler;
 import org.bukkit.event.EventPriority;
 import org.bukkit.event.Listener;
 import org.bukkit.event.player.PlayerBedEnterEvent;
+import org.bukkit.event.player.PlayerBedLeaveEvent;
 
 public class SleepListener implements Listener {
 
@@ -69,5 +70,11 @@ public class SleepListener implements Listener {
                 .replace("%needed%", String.valueOf(requiredPlayers - sleepingPlayers));
             player.sendMessage(message);
         }
+    }
+
+    @EventHandler(priority = EventPriority.MONITOR)
+    public void onPlayerBedLeave(PlayerBedLeaveEvent event) {
+        Player player = event.getPlayer();
+        player.clearActivePotionEffects();
     }
 }

@@ -22,14 +22,9 @@ public class TimeUtils {
             ticksUntilNight = (24000 - time) + nightStart;
         }
 
-        long hours = ticksUntilNight / 1000;
-        long minutes = (ticksUntilNight % 1000) * 60 / 1000;
+        long totalMinutes = (ticksUntilNight * 60) / 1000;
 
-        if (hours > 0) {
-            return String.format("%d ч. %d мин.", hours, minutes);
-        } else {
-            return String.format("%d мин.", minutes);
-        }
+        return String.format("%d мин.", totalMinutes);
     }
 
     public static boolean isNight(long worldTime) {
