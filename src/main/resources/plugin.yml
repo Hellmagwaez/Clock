@@ -1,0 +1,21 @@
+name: ClockPlugin
+version: 1.0.0
+main: com.clockplugin.ClockPlugin
+api-version: '1.21'
+author: YourName
+description: Плагин с функционалом часов и будильника
+
+commands:
+  clockadmin:
+    description: Админские команды плагина
+    usage: /clockadmin <reload|give|list|clear|info>
+    permission: clockplugin.admin
+    aliases: [ca, clocka]
+
+permissions:
+  clockplugin.admin:
+    description: Доступ к админским командам
+    default: op
+  clockplugin.use:
+    description: Использование часов и будильников
+    default: true
